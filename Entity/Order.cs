@@ -4,5 +4,12 @@ using System.Text;
 
 namespace MediaTRDemo.Entity
 {
-    public record Order(string OrderId, string ProductId, int Quantity);
+    public class Order {
+      public Guid OrderId { get; set; }
+
+      public virtual Product Product { get; set; }
+      public Guid ProductId { get; set; }
+      public int Quantity { get; set; }
+    
+    }
 }

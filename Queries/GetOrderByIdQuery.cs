@@ -6,8 +6,8 @@ using MediaTRDemo.Entity;
 
 namespace MediaTRDemo.Queries
 {
-    public record GetOrderByIdQuery(string OrderId) 
-        : IRequest<Order>;
+    public record GetProductByIdQuery(Guid ProductId) 
+        : IRequest<Product>;
     
     
 }

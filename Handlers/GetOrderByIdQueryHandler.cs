@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using MediaTRDemo.Entity;
+using MediaTRDemo.Infrastructure.Repositories;
 using MediaTRDemo.Queries;
 using System;
 using System.Collections.Generic;
@@ -7,18 +8,18 @@ using System.Text;
 
 namespace MediaTRDemo.Handlers
 {
-    public class GetOrderByIdQueryHandler
-        : IRequestHandler<GetOrderByIdQuery, Order>
+    public class GetProductByIdQueryHandler
+        : IRequestHandler<GetProductByIdQuery, Product>
     {
-        public async Task<Order> Handle(GetOrderByIdQuery request, CancellationToken cancellationToken)
+        private readonly IProductRepository _productRepository;
+        public GetProductByIdQueryHandler(IProductRepository productRepository)
         {
-            var order = new Order(
-
-                request.OrderId,
-                "Laptop123",
-                2);
-
-            return order;
+            _productRepository = productRepository;
+        }
+        public async Task<Product?> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
+        {
+            var product = await _productRepository.GetByIdAsync(request.ProductId, cancellationToken);
+            return product;
         }
     }
 }
